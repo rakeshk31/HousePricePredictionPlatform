@@ -56,6 +56,7 @@ The project uses the House Sales dataset referenced in the course assignment.
 - Prediction currency: USD
 
 The dataset includes property characteristics, location information and sale details.
+Dataset licensing notice: The Kaggle dataset page currently identifies its licence as Unknown. Therefore, this repository does not redistribute the original or processed dataset files. Users must obtain the dataset directly from Kaggle and review the applicable usage permissions before using or redistributing it.
 
 ## 5. Data Pipeline
 
