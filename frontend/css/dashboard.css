@@ -300,3 +300,106 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* EDA Visualization Gallery */
+.eda-gallery-section {
+    margin-top: 28px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #64748b;
+    margin: 0;
+}
+
+.secondary-button {
+    background: #e8efff;
+    color: #1d4ed8;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.secondary-button:hover {
+    background: #dbe7ff;
+}
+
+.eda-category {
+    margin-top: 28px;
+}
+
+.eda-category h3 {
+    font-size: 19px;
+    color: #1e293b;
+    margin-bottom: 16px;
+}
+
+.eda-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.eda-chart-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.eda-chart-card h4 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.eda-chart-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 38px;
+}
+
+.eda-chart-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.gallery-loading,
+.gallery-error {
+    padding: 20px;
+    color: #64748b;
+}
+
+.gallery-error {
+    color: #dc2626;
+}
+
+@media (max-width: 768px) {
+    .eda-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -6,7 +6,7 @@ from house_price_platform.api.routes.predictions import router as prediction_rou
 from house_price_platform.api.routes.monitoring import router as monitoring_router
 from house_price_platform.api.routes.history import router as history_router
 from house_price_platform.api.routes.events import router as events_router
-
+from house_price_platform.api.routes.eda import router as eda_router
 
 # Create the FastAPI application instance
 app = FastAPI(
@@ -32,6 +32,7 @@ app.include_router(prediction_router)
 app.include_router(monitoring_router)
 app.include_router(history_router)
 app.include_router(events_router)
+app.include_router(eda_router)
 
 # First API endpoint: Health Check
 @app.get("/health", tags=["Health"])

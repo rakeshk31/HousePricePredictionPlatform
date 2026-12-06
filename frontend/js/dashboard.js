@@ -250,6 +250,78 @@ async function loadPipelineHistory() {
     }
 }
 
+/* 7. EDA visualization gallery */
+
+const edaGallery = document.getElementById("eda-gallery");
+const refreshEdaButton = document.getElementById("refresh-eda-button");
+
+async function loadEdaCharts() {
+    if (!edaGallery) return;
+
+    edaGallery.innerHTML =
+        '<p class="gallery-loading">Loading EDA visualizations...</p>';
+
+    try {
+        const data = await fetchAPI("eda/charts");
+        const charts = data.charts || [];
+
+        if (charts.length === 0) {
+            edaGallery.innerHTML =
+                '<p>No EDA visualizations are currently available.</p>';
+            return;
+        }
+
+        const categories = [
+            "Univariate Analysis",
+            "Outlier Analysis",
+            "Bivariate Analysis",
+            "Advanced Analysis"
+        ];
+
+        edaGallery.innerHTML = categories.map(category => {
+            const categoryCharts = charts.filter(
+                chart => chart.category === category
+            );
+
+            if (categoryCharts.length === 0) return "";
+
+            const chartCards = categoryCharts.map(chart => `
+                <article class="eda-chart-card">
+                    <h4>${escapeHTML(chart.title)}</h4>
+                    <p>${escapeHTML(chart.description)}</p>
+                    <img
+                        src="${escapeHTML(chart.url)}"
+                        alt="${escapeHTML(chart.title)}"
+                        loading="lazy"
+                        onerror="this.alt='Chart unavailable'; this.style.display='none';"
+                    >
+                </article>
+            `).join("");
+
+            return `
+                <div class="eda-category">
+                    <h3>${escapeHTML(category)}</h3>
+                    <div class="eda-chart-grid">
+                        ${chartCards}
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        edaGallery.innerHTML = `
+            <p class="gallery-error">
+                Unable to load EDA charts: ${escapeHTML(error.message)}
+            </p>
+        `;
+    }
+}
+
+if (refreshEdaButton) {
+    refreshEdaButton.addEventListener("click", loadEdaCharts);
+}
+
+
 // Refresh all dashboard components independently.
 async function loadDashboard() {
     elements.refreshButton.disabled = true;
@@ -260,7 +332,8 @@ async function loadDashboard() {
         loadDatasetSummary(),
         loadModelMetrics(),
         loadPipelineStatus(),
-        loadPipelineHistory()
+        loadPipelineHistory(),
+        loadEdaCharts()
     ]);
 
     elements.refreshButton.disabled = false;
