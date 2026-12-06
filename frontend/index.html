@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Intelligence | DataOps Platform</title>
+
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>House Price Intelligence</h1>
+                <p>Cloud DataOps & Machine Learning Platform</p>
+            </div>
+
+            <div class="platform-status">
+                <span class="status-dot"></span>
+                API Platform
+            </div>
+
+        </header>
+
+
+        <main>
+
+            <!-- DASHBOARD OVERVIEW -->
+            <section class="section-heading">
+
+                <div>
+                    <h2>Platform Overview</h2>
+                    <p>
+                        Monitor your dataset, machine learning models
+                        and pipeline.
+                    </p>
+                </div>
+
+                <button id="refresh-button" type="button">
+                    Refresh Dashboard
+                </button>
+
+            </section>
+
+
+            <!-- KPI CARDS -->
+            <section class="metrics-grid">
+
+                <article class="metric-card">
+                    <p>Modeling Dataset</p>
+                    <h2 id="dataset-rows">Loading...</h2>
+                    <span>Records available</span>
+                </article>
+
+                <article class="metric-card">
+                    <p>Selected Model</p>
+                    <h2 id="selected-model">Loading...</h2>
+                    <span>Best performing model</span>
+                </article>
+
+                <article class="metric-card">
+                    <p>Model R² Score</p>
+                    <h2 id="model-r2">Loading...</h2>
+                    <span>Test-set evaluation</span>
+                </article>
+
+                <article class="metric-card">
+                    <p>Pipeline Schedule</p>
+                    <h2>2 Minutes</h2>
+                    <span>Prefect deployment</span>
+                </article>
+
+            </section>
+
+
+            <!-- PIPELINE AND APPLICATION INFORMATION -->
+            <section class="content-grid">
+
+                <!-- PIPELINE STATUS -->
+                <article class="panel">
+
+                    <h3>Pipeline Status</h3>
+
+                    <p class="panel-description">
+                        Latest pipeline execution status
+                    </p>
+
+                    <div class="pipeline-stage">
+                        <span>Data Ingestion</span>
+                        <strong id="ingestion-status">Loading...</strong>
+                    </div>
+
+                    <div class="pipeline-stage">
+                        <span>Preprocessing</span>
+                        <strong id="preprocessing-status">Loading...</strong>
+                    </div>
+
+                    <div class="pipeline-stage">
+                        <span>Exploratory Data Analysis</span>
+                        <strong id="eda-status">Loading...</strong>
+                    </div>
+
+                </article>
+
+
+                <!-- APPLICATION INFORMATION -->
+                <article class="panel">
+
+                    <h3>Application Information</h3>
+
+                    <p class="panel-description">
+                        Platform configuration
+                    </p>
+
+                    <div id="application-details">
+                        Loading application information...
+                    </div>
+
+                    <hr style="
+                        margin: 16px 0;
+                        border: 0;
+                        border-top: 1px solid #edf0f5;
+                    ">
+
+                    <h3>Pipeline Artifact Availability</h3>
+
+                    <div id="artifact-status">
+                        Loading artifact status...
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- PIPELINE EXECUTION HISTORY -->
+            <section class="panel history-panel">
+
+                <h3>Recent Pipeline Executions</h3>
+
+                <p class="panel-description">
+                    Execution history from the DataOps pipeline
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Run ID</th>
+                                <th>Started At</th>
+                                <th>Status</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="pipeline-history">
+
+                            <tr>
+                                <td colspan="4">
+                                    Loading pipeline history...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- HOUSE PRICE PREDICTION -->
+            <section class="panel prediction-panel">
+
+                <h3>House Price Prediction</h3>
+
+                <p class="panel-description">
+                    Enter property characteristics to estimate
+                    its market price using the trained ML model.
+                </p>
+
+
+                <form id="prediction-form">
+
+                    <div class="prediction-grid">
+
+                        <!-- BEDROOMS -->
+                        <div class="form-group">
+                            <label for="bedrooms">
+                                Bedrooms
+                            </label>
+
+                            <input
+                                type="number"
+                                id="bedrooms"
+                                min="0"
+                                step="0.5"
+                                value="3"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- BATHROOMS -->
+                        <div class="form-group">
+                            <label for="bathrooms">
+                                Bathrooms
+                            </label>
+
+                            <input
+                                type="number"
+                                id="bathrooms"
+                                min="0"
+                                step="0.25"
+                                value="2.5"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- LIVING AREA -->
+                        <div class="form-group">
+                            <label for="sqft_living">
+                                Living Area (sqft)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="sqft_living"
+                                min="1"
+                                value="1800"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- LOT AREA -->
+                        <div class="form-group">
+                            <label for="sqft_lot">
+                                Lot Area (sqft)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="sqft_lot"
+                                min="0"
+                                value="5000"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- FLOORS -->
+                        <div class="form-group">
+                            <label for="floors">
+                                Floors
+                            </label>
+
+                            <input
+                                type="number"
+                                id="floors"
+                                min="0"
+                                step="0.5"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- WATERFRONT -->
+                        <div class="form-group">
+                            <label for="waterfront">
+                                Waterfront
+                            </label>
+
+                            <select id="waterfront" required>
+                                <option value="0" selected>No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+
+                        <!-- VIEW -->
+                        <div class="form-group">
+                            <label for="view">
+                                View (0–4)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="view"
+                                min="0"
+                                max="4"
+                                step="1"
+                                value="0"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- CONDITION -->
+                        <div class="form-group">
+                            <label for="condition">
+                                Condition (1–5)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="condition"
+                                min="1"
+                                max="5"
+                                step="1"
+                                value="3"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- BASEMENT AREA -->
+                        <div class="form-group">
+                            <label for="sqft_basement">
+                                Basement Area (sqft)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="sqft_basement"
+                                min="0"
+                                value="400"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- PROPERTY AGE -->
+                        <div class="form-group">
+                            <label for="property_age">
+                                Property Age (years)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="property_age"
+                                min="0"
+                                value="30"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- RENOVATION -->
+                        <div class="form-group">
+                            <label for="is_renovated">
+                                Renovated?
+                            </label>
+
+                            <select id="is_renovated" required>
+                                <option value="0" selected>No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+
+
+                        <!-- BASEMENT RATIO -->
+                        <div class="form-group">
+                            <label for="basement_ratio">
+                                Basement Ratio
+                            </label>
+
+                            <input
+                                type="number"
+                                id="basement_ratio"
+                                min="0"
+                                step="0.0001"
+                                value="0.2222"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- CITY -->
+                        <div class="form-group">
+                            <label for="city">
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                value="Seattle"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- STATE ZIP -->
+                        <div class="form-group">
+                            <label for="statezip">
+                                State ZIP
+                            </label>
+
+                            <input
+                                type="text"
+                                id="statezip"
+                                value="WA 98103"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+                    <button
+                        type="submit"
+                        id="predict-button"
+                    >
+                        Predict House Price
+                    </button>
+
+                </form>
+
+
+                <!-- PREDICTION ERROR -->
+                <div
+                    id="prediction-error"
+                    class="prediction-error"
+                    role="alert"
+                    hidden
+                ></div>
+
+
+                <!-- PREDICTION RESULT -->
+                <div
+                    id="prediction-result"
+                    class="prediction-result"
+                    aria-live="polite"
+                    hidden
+                >
+
+                    <p>Estimated House Price</p>
+
+                    <h2 id="predicted-price"></h2>
+
+                    <span id="prediction-model"></span>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                House Price Prediction Platform |
+                API Driven Cloud Native Solutions
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="/static/js/dashboard.js"></script>
+
+</body>
+
+</html>
